@@ -1,4 +1,4 @@
-# Sushi Grill — Marolles-en-Brie
+# Sushi Grill, Marolles-en-Brie
 
 Site vitrine statique (HTML, CSS, JS sans dépendance) du restaurant Sushi Grill : buffet asiatique à volonté à la carte.
 

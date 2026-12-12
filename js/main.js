@@ -13,6 +13,43 @@
     document.addEventListener("keydown", (e) => { if (e.key === "Escape") setOpen(false); });
   }
 
+  const showToast = (msg) => {
+    document.querySelector(".toast")?.remove();
+    const t = document.createElement("p");
+    t.className = "toast"; t.setAttribute("role", "status"); t.textContent = msg;
+    document.body.append(t);
+    setTimeout(() => t.remove(), 6000);
+  };
+  try { const m = sessionStorage.getItem("toast"); if (m) { sessionStorage.removeItem("toast"); showToast(m); } } catch { /* rien */ }
+
+  // Google Maps : rien n'est chargé depuis Google avant le consentement
+  const CONSENT_KEY = "consent-google-maps";
+  const map = document.getElementById("map");
+  const readConsent = () => { try { return localStorage.getItem(CONSENT_KEY) === "oui"; } catch { return false; } };
+  const loadMap = () => {
+    if (!map || map.querySelector("iframe")) return;
+    const frame = document.createElement("iframe");
+    frame.className = "map";
+    frame.title = "Plan d'accès au Sushi Grill";
+    frame.loading = "lazy";
+    frame.referrerPolicy = "no-referrer-when-downgrade";
+    frame.src = map.dataset.src;
+    map.replaceChildren(frame);
+  };
+  if (map) {
+    if (readConsent()) loadMap();
+    document.getElementById("map-accept")?.addEventListener("click", () => {
+      try { localStorage.setItem(CONSENT_KEY, "oui"); } catch { /* navigation privée */ }
+      loadMap();
+    });
+  }
+  document.querySelectorAll("[data-cookie-reset]").forEach((b) => b.addEventListener("click", () => {
+    const had = readConsent();
+    try { localStorage.removeItem(CONSENT_KEY); } catch { /* rien à retirer */ }
+    if (had) { sessionStorage.setItem("toast", "Votre accord pour Google Maps est retiré. La carte ne s'affichera plus sans votre accord."); location.reload(); }
+    else showToast("Aucun cookie tiers n'est actif. Google Maps ne s'affiche que si vous l'acceptez dans la rubrique Adresse.");
+  }));
+
   const year = document.getElementById("year");
   if (year) year.textContent = new Date().getFullYear();
 
@@ -24,7 +61,7 @@
     const moon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>';
 
     document.getElementById("cat-links").innerHTML = MENU.map(
-      (c) => `<li><a href="#${c.id}" data-cat="${c.id}">${esc(c.title.split(" — ")[0])}</a></li>`
+      (c) => `<li><a href="#${c.id}" data-cat="${c.id}">${esc(c.title)}</a></li>`
     ).join("");
 
     carte.innerHTML = MENU.map((c) => `
@@ -32,14 +69,14 @@
         <div class="cat-grid">
           <div class="cat-visual">
             <img src="${c.img}" alt="${esc(c.title)}" loading="lazy" width="900" height="675">
-            <div class="cat-title"><h2 id="t-${c.id}">${esc(c.title)}</h2><span class="jp" lang="ja">${c.jp}</span></div>
+            <div class="cat-title"><h2 id="t-${c.id}">${esc(c.title)}</h2></div>
             ${c.note ? `<p class="cat-note">${esc(c.note)}</p>` : ""}
-            ${c.evening ? `<span class="badge-evening">${moon}Uniquement le soir</span>` : ""}
+            ${c.evening ? `<span class="badge-evening">${moon}Le soir</span>` : ""}
           </div>
           <ul class="dishes">
             ${c.items.map(([code, name, price]) => `
               <li class="dish" data-search="${esc((code + " " + name).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, ""))}">
-                <span class="code${code ? "" : " empty"}">${code || "—"}</span>
+                <span class="code${code ? "" : " empty"}">${code}</span>
                 <span class="name">${esc(name)}</span>
                 <span class="price">${fmt(price)}</span>
               </li>`).join("")}

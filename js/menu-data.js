@@ -1,10 +1,10 @@
-// Carte du Sushi Grill — Marolles-en-Brie
+// Carte du Sushi Grill, Marolles-en-Brie
 // Source : e-Menu Fidyo du restaurant. Prix en euros.
 const U = (id, w = 900) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&q=70`;
 
 window.MENU = [
   {
-    id: "menus", title: "Menus", jp: "定食",
+    id: "menus", title: "Menus",
     note: "Plateaux composés. Le détail de chaque menu est donné sur place ou au comptoir.",
     img: U("photo-1540648639573-8c848de23f0a"),
     items: [
@@ -14,7 +14,7 @@ window.MENU = [
     ]
   },
   {
-    id: "maki", title: "Maki", jp: "巻き", note: "Prix à la pièce.",
+    id: "maki", title: "Maki", note: "Prix à la pièce.",
     img: U("photo-1580822184713-fc5400e7fe10"),
     items: [
       ["C0", "Maki concombre", 1.2], ["C1", "Maki saumon", 1.2], ["C2", "Maki thon", 1.2],
@@ -22,7 +22,7 @@ window.MENU = [
     ]
   },
   {
-    id: "california", title: "California maki", jp: "カリフォルニア", note: "Prix à la pièce.",
+    id: "california", title: "California maki", note: "Prix à la pièce.",
     img: U("photo-1582450871972-ab5ca641643d"),
     items: [
       ["C5", "Oignon croustillant, concombre, avocat, cheese", 1.7],
@@ -30,22 +30,22 @@ window.MENU = [
       ["C7", "Saumon, avocat, sésame", 1.8],
       ["C8", "Surimi, sésame", 1.7],
       ["C9", "Cheese, avocat, sésame", 1.7],
-      ["C10", "Floride : saumon, cheese, avocat", 1.9],
+      ["C10", "Floride saumon, cheese, avocat", 1.9],
       ["C12", "Crevette, cheese, surimi, avocat", 2.0],
       ["C13", "California royal saumon cheese", 2.0],
       ["C14", "California royal saumon avocat", 2.0],
       ["C16", "Tempura crevette, sésame", 2.5],
       ["C18", "Œufs de saumon, cheese, concombre, foie gras, avocat, saumon", 2.5],
-      ["C19", "California fumé : saumon, foie gras, avocat, cheese", 2.5]
+      ["C19", "California fumé saumon, foie gras, avocat, cheese", 2.5]
     ]
   },
   {
-    id: "printemps", title: "Printemps maki", jp: "春巻き", note: "Roulé dans une galette de riz.",
+    id: "printemps", title: "Printemps maki", note: "Roulé dans une galette de riz.",
     img: U("photo-1611143669185-af224c5e3252"),
     items: [["C22", "Printemps maki saumon, avocat, sésame, menthe", 2.0]]
   },
   {
-    id: "sushi", title: "Sushi", jp: "寿司", note: "Prix à la pièce.",
+    id: "sushi", title: "Sushi", note: "Prix à la pièce.",
     img: U("photo-1563612116625-3012372fccce"),
     items: [
       ["S1", "Sushi saumon", 3.0], ["S2", "Sushi saumon grillé", 3.0], ["S4", "Sushi crevette", 3.2],
@@ -54,7 +54,7 @@ window.MENU = [
     ]
   },
   {
-    id: "sashimi", title: "Sashimi, tartare & chirashi", jp: "刺身",
+    id: "sashimi", title: "Sashimi, tartare et chirashi",
     img: U("photo-1562802378-063ec186a863"),
     items: [
       ["C23", "Sashimi saumon", 4.5], ["C24", "Sashimi thon", 6.0],
@@ -62,12 +62,12 @@ window.MENU = [
     ]
   },
   {
-    id: "temaki", title: "Temaki", jp: "手巻き", note: "Cornet d'algue garni à la main.",
+    id: "temaki", title: "Temaki", note: "Cornet d'algue garni à la main.",
     img: U("photo-1615361200141-f45040f367be"),
     items: [["C20", "Temaki saumon", 2.9]]
   },
   {
-    id: "yakitori", title: "Yakitori", jp: "焼き鳥", note: "Brochettes grillées.",
+    id: "yakitori", title: "Yakitori", note: "Brochettes grillées.",
     img: U("photo-1598514983318-2f64f8f4796c"),
     items: [
       ["Y1", "Bœuf", 3.8], ["Y2", "Saumon", 3.8], ["Y3", "Bœuf au fromage", 3.8],
@@ -76,7 +76,7 @@ window.MENU = [
     ]
   },
   {
-    id: "entrees", title: "Entrées & hors-d'œuvre", jp: "前菜",
+    id: "entrees", title: "Entrées",
     img: U("photo-1534422298391-e4f8c172dddb"),
     items: [
       ["E1", "Riz nature", 2.0], ["E2", "Soupe miso", 2.0], ["E3", "Salade", 2.0],
@@ -90,18 +90,18 @@ window.MENU = [
     ]
   },
   {
-    id: "bobun", title: "Bo bun", jp: "ブン", img: U("photo-1631709497146-a239ef373cf1"),
+    id: "bobun", title: "Bo bun", img: U("photo-1631709497146-a239ef373cf1"),
     items: [["K1", "Bo bun", 10.9]]
   },
   {
-    id: "plats", title: "Plats chauds", jp: "温菜", img: U("photo-1585032226651-759b368d7246"),
+    id: "plats", title: "Plats chauds", img: U("photo-1585032226651-759b368d7246"),
     items: [
       ["P1", "Nouilles sautées", 4.0], ["P2", "Riz cantonais", 4.0],
       ["P3", "Canard laqué", 8.0], ["P4", "Crevettes sautées au sel et poivre", 9.0]
     ]
   },
   {
-    id: "wok", title: "Wok", jp: "中華鍋", note: "Sauté minute au wok.",
+    id: "wok", title: "Wok", note: "Sauté minute au wok.",
     img: U("photo-1626804475297-41608ea09aeb"),
     items: [
       ["1A", "Bœuf aux oignons", 8.0], ["1D", "Bœuf au basilic thaïlandais", 8.0],
@@ -112,8 +112,8 @@ window.MENU = [
     ]
   },
   {
-    id: "soir", title: "Grill — servi uniquement le soir", jp: "グリル",
-    note: "Cuisson à la plancha devant vous, chaque soir.", evening: true,
+    id: "soir", title: "Grill du soir",
+    note: "Servi uniquement le soir, cuit à la plancha.", evening: true,
     img: U("photo-1574484284002-952d92456975"),
     items: [
       ["G1", "Saumon grillé", 8.0], ["G2", "Travers d'agneau", 8.0], ["G3", "Ailes de poulet", 5.0],
@@ -123,15 +123,15 @@ window.MENU = [
     ]
   },
   {
-    id: "desserts", title: "Desserts", jp: "甘味", img: "img/mochi.svg",
+    id: "desserts", title: "Desserts", img: "img/mochi.svg",
     items: [
       ["", "Litchis au sirop", 3.0], ["", "Perles de coco", 3.0], ["", "Gingembre confit", 3.0],
       ["", "Nougats", 3.0], ["", "Mochis glacés (2 pièces)", 5.5]
     ]
   },
   {
-    id: "boissons", title: "Boissons & bières", jp: "飲み物",
-    note: "À emporter : une boisson offerte dès 30 € d'achat.",
+    id: "boissons", title: "Boissons et bières",
+    note: "Vente à emporter : une boisson offerte dès 30 € d'achat.",
     img: U("photo-1556679343-c7306c1976bc"),
     items: [
       ["", "Limonade japonaise 25 cl", 4.5], ["", "Jus de fruits 25 cl", 3.5],
