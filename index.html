@@ -11,9 +11,10 @@
   <meta name="theme-color" content="#15110e">
   <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://images.unsplash.com">
+  <link rel="preload" as="image" href="https://images.unsplash.com/photo-1579305626036-d173361705f6?auto=format&fit=crop&crop=focalpoint&fp-x=.46&fp-y=.5&q=72&w=1400&h=1500" media="(min-width: 861px)">
   <link rel="preload" href="fonts/noto-sans-jp-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/noto-serif-jp-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/style.css?v=20261212b">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -34,7 +35,7 @@
 <body>
   <a class="skip-link" href="#contenu">Aller au contenu</a>
 
-  <header class="site-header">
+  <header class="site-header site-header--overlay">
     <div class="container">
       <a class="brand" href="index.html" aria-label="Sushi Grill, accueil">
         <span class="brand-mark" aria-hidden="true">寿</span>
@@ -54,24 +55,25 @@
 
   <main id="contenu">
     <section class="hero" aria-labelledby="hero-title">
-      <div class="container hero-grid">
-        <div>
-          <h1 id="hero-title">Buffet asiatique à volonté à <span class="nowrap">Marolles-en-Brie</span></h1>
-          <p class="hero-lead">Au Sushi Grill, le buffet se commande à la carte. Vous choisissez vos plats, la cuisine les prépare, et vous recommandez autant que vous voulez : makis, california, sashimis, wok et grillades le soir.</p>
+      <picture class="hero-bg" aria-hidden="true">
+        <source media="(max-width: 860px)" srcset="https://images.unsplash.com/photo-1579305626036-d173361705f6?auto=format&fit=crop&crop=focalpoint&fp-x=.46&fp-y=.5&q=72&w=700&h=1000 700w, https://images.unsplash.com/photo-1579305626036-d173361705f6?auto=format&fit=crop&crop=focalpoint&fp-x=.46&fp-y=.5&q=72&w=1000&h=1430 1000w" sizes="100vw">
+        <img src="https://images.unsplash.com/photo-1579305626036-d173361705f6?auto=format&fit=crop&crop=focalpoint&fp-x=.46&fp-y=.5&q=72&w=1400&h=1500" srcset="https://images.unsplash.com/photo-1579305626036-d173361705f6?auto=format&fit=crop&crop=focalpoint&fp-x=.46&fp-y=.5&q=72&w=1000&h=1070 1000w, https://images.unsplash.com/photo-1579305626036-d173361705f6?auto=format&fit=crop&crop=focalpoint&fp-x=.46&fp-y=.5&q=72&w=1400&h=1500 1400w, https://images.unsplash.com/photo-1579305626036-d173361705f6?auto=format&fit=crop&crop=focalpoint&fp-x=.46&fp-y=.5&q=72&w=1900&h=2000 1900w" sizes="62vw" width="1400" height="1500" alt="" fetchpriority="high">
+      </picture>
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <h1 id="hero-title">Buffet asiatique à volonté <span class="hero-place">à Marolles-en-Brie</span></h1>
+          <p class="hero-lead">Vous choisissez vos plats sur la carte, la cuisine les prépare à la commande, et vous recommandez autant que vous voulez. Sushis, wok, yakitori, et le grill le soir.</p>
           <div class="hero-actions">
-            <a class="btn btn-ghost" href="https://app.fidyo.fr/#/?b=d442ef04-2ee8-41d1-8a57-fa60f4ac3098" target="_blank" rel="noopener">Réserver une table</a>
+            <a class="btn btn-primary" href="https://app.fidyo.fr/#/?b=d442ef04-2ee8-41d1-8a57-fa60f4ac3098" target="_blank" rel="noopener">Réserver une table<span class="visually-hidden"> (nouvel onglet)</span></a>
+            <a class="btn btn-ghost" href="https://app.fidyo.fr/#/?b=d442ef04-2ee8-41d1-8a57-fa60f4ac3098" target="_blank" rel="noopener">Commander à emporter<span class="visually-hidden"> (nouvel onglet)</span></a>
           </div>
-          <dl class="hero-facts">
-            <div><dt>Le midi</dt><dd>14,90 € <small>par adulte</small></dd></div>
-            <div><dt>Le soir et le week-end</dt><dd>21,90 € <small>par adulte</small></dd></div>
-            <div><dt>Ouvert</dt><dd>7 jours sur 7 <small>sauf le samedi midi</small></dd></div>
-          </dl>
         </div>
-        <div class="hero-visual">
-          <span class="sun" aria-hidden="true"></span>
-          <img class="photo-main" src="https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=1000&q=70" width="1000" height="1100" alt="Assortiment de california makis au saumon et avocat" fetchpriority="high">
-          <img class="photo-small" src="https://images.unsplash.com/photo-1598514983318-2f64f8f4796c?auto=format&fit=crop&w=500&h=500&q=70" width="500" height="500" alt="Brochettes yakitori grillées" loading="lazy">
-        </div>
+        <dl class="hero-facts">
+          <div><dt>Le midi</dt><dd>14,90&nbsp;€</dd></div>
+          <div><dt>Le soir et le week-end</dt><dd>21,90&nbsp;€</dd></div>
+          <div><dt>Enfants</dt><dd><small>dès</small> 5,00&nbsp;€</dd></div>
+          <div><dt>Ouvert 7 jours sur 7</dt><dd class="dd-text">sauf le samedi midi</dd></div>
+        </dl>
       </div>
     </section>
 
@@ -232,6 +234,6 @@
 
   <a class="btn btn-primary fab-menu" href="carte.html">Voir la carte</a>
 
-  <script src="js/main.js" defer></script>
+  <script src="js/main.js?v=20261212b" defer></script>
 </body>
 </html>
