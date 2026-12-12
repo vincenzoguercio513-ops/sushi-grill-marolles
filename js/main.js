@@ -50,7 +50,12 @@
     // Deep link (#california…) once the carte is rendered
     if (location.hash) {
       const target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
-      if (target) requestAnimationFrame(() => target.scrollIntoView());
+      if (target) {
+        const jump = () => target.scrollIntoView({ behavior: "instant" });
+        jump();
+        if (document.readyState === "complete") setTimeout(jump, 50);
+        else window.addEventListener("load", () => setTimeout(jump, 50), { once: true });
+      }
     }
 
     // Search
