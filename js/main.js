@@ -1,0 +1,101 @@
+(() => {
+  // Mobile navigation
+  const toggle = document.querySelector(".menu-toggle");
+  const nav = document.getElementById("nav");
+  if (toggle && nav) {
+    const setOpen = (open) => {
+      nav.classList.toggle("open", open);
+      toggle.setAttribute("aria-expanded", String(open));
+      toggle.setAttribute("aria-label", open ? "Fermer le menu" : "Ouvrir le menu");
+    };
+    toggle.addEventListener("click", () => setOpen(!nav.classList.contains("open")));
+    nav.addEventListener("click", (e) => { if (e.target.closest("a")) setOpen(false); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") setOpen(false); });
+  }
+
+  const year = document.getElementById("year");
+  if (year) year.textContent = new Date().getFullYear();
+
+  // Carte rendering
+  const carte = document.getElementById("carte");
+  if (carte && window.MENU) {
+    const fmt = (n) => n.toFixed(2).replace(".", ",") + " €";
+    const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+    const moon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>';
+
+    document.getElementById("cat-links").innerHTML = MENU.map(
+      (c) => `<li><a href="#${c.id}" data-cat="${c.id}">${esc(c.title.split(" — ")[0])}</a></li>`
+    ).join("");
+
+    carte.innerHTML = MENU.map((c) => `
+      <section class="cat" id="${c.id}" aria-labelledby="t-${c.id}">
+        <div class="cat-grid">
+          <div class="cat-visual">
+            <img src="${c.img}" alt="${esc(c.title)}" loading="lazy" width="900" height="675">
+            <div class="cat-title"><h2 id="t-${c.id}">${esc(c.title)}</h2><span class="jp" lang="ja">${c.jp}</span></div>
+            ${c.note ? `<p class="cat-note">${esc(c.note)}</p>` : ""}
+            ${c.evening ? `<span class="badge-evening">${moon}Uniquement le soir</span>` : ""}
+          </div>
+          <ul class="dishes">
+            ${c.items.map(([code, name, price]) => `
+              <li class="dish" data-search="${esc((code + " " + name).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, ""))}">
+                <span class="code${code ? "" : " empty"}">${code || "—"}</span>
+                <span class="name">${esc(name)}</span>
+                <span class="price">${fmt(price)}</span>
+              </li>`).join("")}
+          </ul>
+        </div>
+      </section>`).join("");
+
+    // Deep link (#california…) once the carte is rendered
+    if (location.hash) {
+      const target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+      if (target) requestAnimationFrame(() => target.scrollIntoView());
+    }
+
+    // Search
+    const input = document.getElementById("search");
+    const noResult = document.getElementById("no-result");
+    input.addEventListener("input", () => {
+      const q = input.value.trim().toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+      let total = 0;
+      carte.querySelectorAll(".cat").forEach((sec) => {
+        let n = 0;
+        sec.querySelectorAll(".dish").forEach((d) => {
+          const show = !q || d.dataset.search.includes(q);
+          d.hidden = !show; if (show) n++;
+        });
+        sec.hidden = n === 0; total += n;
+      });
+      noResult.style.display = total ? "none" : "block";
+    });
+
+    // Scrollspy for category chips
+    const links = [...document.querySelectorAll(".cat-nav a")];
+    const spy = new IntersectionObserver((entries) => {
+      entries.forEach((en) => {
+        if (!en.isIntersecting) return;
+        links.forEach((l) => {
+          const on = l.dataset.cat === en.target.id;
+          l.classList.toggle("active", on);
+          if (on) {
+            l.setAttribute("aria-current", "true");
+            l.scrollIntoView({ block: "nearest", inline: "center", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+          } else l.removeAttribute("aria-current");
+        });
+      });
+    }, { rootMargin: "-35% 0px -60% 0px" });
+    carte.querySelectorAll(".cat").forEach((s) => spy.observe(s));
+  }
+
+  // Reveal on scroll
+  const reveals = document.querySelectorAll(".reveal");
+  if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } });
+    }, { threshold: 0.12 });
+    reveals.forEach((el, i) => { el.style.transitionDelay = `${(i % 3) * 70}ms`; io.observe(el); });
+  } else {
+    reveals.forEach((el) => el.classList.add("in"));
+  }
+})();

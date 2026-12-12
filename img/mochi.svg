@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600" role="img" aria-label="Illustration de mochis glacés et litchis">
+  <rect width="900" height="600" fill="#1b1714"/>
+  <circle cx="720" cy="140" r="210" fill="#c8341e" opacity=".9"/>
+  <g stroke="#2b241f" stroke-width="2">
+    <ellipse cx="450" cy="470" rx="330" ry="58" fill="#e9dfcf"/>
+    <ellipse cx="450" cy="462" rx="300" ry="46" fill="#f5efe4"/>
+  </g>
+  <!-- mochis -->
+  <g>
+    <path d="M250 450c-70 0-95-40-92-80 4-55 55-95 112-95s108 40 112 95c3 40-22 80-92 80z" fill="#f3c7cf"/>
+    <path d="M200 340c20-30 50-45 70-45" stroke="#fff" stroke-width="10" stroke-linecap="round" fill="none" opacity=".55"/>
+    <path d="M470 450c-75 0-100-42-97-84 4-58 58-100 117-100s113 42 117 100c3 42-22 84-97 84z" fill="#cfe3b0"/>
+    <path d="M415 335c22-32 54-48 76-48" stroke="#fff" stroke-width="10" stroke-linecap="round" fill="none" opacity=".55"/>
+    <path d="M520 300c-10-30 10-55 40-60" stroke="#8aa865" stroke-width="6" fill="none" stroke-linecap="round"/>
+  </g>
+  <!-- litchis -->
+  <g>
+    <circle cx="665" cy="420" r="44" fill="#b8402e"/>
+    <circle cx="725" cy="432" r="38" fill="#a8372a"/>
+    <circle cx="690" cy="385" r="34" fill="#c4553f"/>
+    <g fill="#7d2219" opacity=".55">
+      <circle cx="650" cy="405" r="5"/><circle cx="675" cy="430" r="5"/><circle cx="660" cy="445" r="4"/>
+      <circle cx="720" cy="420" r="5"/><circle cx="735" cy="445" r="4"/><circle cx="690" cy="378" r="4"/><circle cx="702" cy="395" r="4"/>
+    </g>
+  </g>
+  <!-- chopsticks -->
+  <g stroke-linecap="round">
+    <line x1="90" y1="560" x2="520" y2="545" stroke="#b8892b" stroke-width="12"/>
+    <line x1="90" y1="585" x2="540" y2="570" stroke="#9c7323" stroke-width="12"/>
+  </g>
+  <text x="770" y="160" font-family="serif" font-size="110" fill="#f7f1e8" text-anchor="middle">甘</text>
+</svg>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>La carte — Sushi Grill Marolles-en-Brie</title>
+  <meta name="description" content="La carte complète du Sushi Grill : menus, makis, california, sushis, sashimis, yakitori, entrées, wok, grill du soir, desserts et boissons, avec les prix.">
+  <meta name="theme-color" content="#15110e">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600&family=Noto+Serif+JP:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="index.html" aria-label="Sushi Grill, accueil">
+        <span class="brand-mark" aria-hidden="true">寿</span>
+        <span><span class="brand-name">SUSHI GRILL</span><span class="brand-sub">Marolles-en-Brie</span></span>
+      </a>
+      <button class="menu-toggle" aria-expanded="false" aria-controls="nav" aria-label="Ouvrir le menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <nav class="nav" id="nav" aria-label="Navigation principale">
+        <a href="index.html#buffet">Le buffet</a>
+        <a href="index.html#cuisine">Notre cuisine</a>
+        <a href="index.html#infos">Horaires & accès</a>
+        <a class="btn btn-primary" href="https://app.fidyo.fr/#/?b=d442ef04-2ee8-41d1-8a57-fa60f4ac3098" target="_blank" rel="noopener">Réserver</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenu">
+    <div class="carte-hero">
+      <div class="container">
+        <p class="hero-kicker">お品書き · La carte</p>
+        <h1>La carte du Sushi Grill</h1>
+        <p>Tout est servi à volonté avec la formule buffet (14,90 € le midi, 21,90 € le soir et le week-end). Les prix indiqués s'appliquent à la vente à emporter.</p>
+        <div class="carte-tools">
+          <label class="search">
+            <span class="visually-hidden">Rechercher un plat</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input id="search" type="search" placeholder="Saumon, crevette, wok…" autocomplete="off">
+          </label>
+          <a class="btn btn-ghost" href="index.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+            Accueil
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <nav class="cat-nav" aria-label="Catégories de la carte">
+      <div class="container"><ul id="cat-links"></ul></div>
+    </nav>
+
+    <div class="container carte-body">
+      <div id="carte"></div>
+      <p class="no-result" id="no-result" role="status">Aucun plat ne correspond à votre recherche.</p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© 2026 Sushi Grill · 9 rue de la Tuilerie, 94440 Marolles-en-Brie</p>
+      <p><a href="index.html">Accueil</a> · <a href="index.html#infos">Horaires</a></p>
+    </div>
+  </footer>
+
+  <script src="js/menu-data.js"></script>
+  <script src="js/main.js" defer></script>
+</body>
+</html>
