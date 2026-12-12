@@ -130,6 +130,11 @@
     carte.querySelectorAll(".cat").forEach((s) => spy.observe(s));
   }
 
+  // Hide the header "Voir la carte" button once the visitor scrolls down
+  const onScroll = () => document.body.classList.toggle("is-scrolled", window.scrollY > 80);
+  onScroll();
+  window.addEventListener("scroll", onScroll, { passive: true });
+
   // Reveal on scroll
   const reveals = document.querySelectorAll(".reveal");
   if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {

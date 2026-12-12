@@ -87,6 +87,10 @@ p { margin: 0; }
 }
 .nav a:not(.btn):hover, .nav a[aria-current="page"] { color: var(--on-ink); }
 .nav .btn { margin-left: .5rem; min-height: 44px; padding: .6rem 1.15rem; }
+@media (min-width: 861px) {
+  .nav-carte { transition: opacity .25s var(--ease), transform .25s var(--ease), visibility .25s; }
+  .is-scrolled .nav-carte { opacity: 0; visibility: hidden; transform: translateY(-6px); pointer-events: none; }
+}
 .menu-toggle {
   display: none; width: 48px; height: 48px; border: 0; border-radius: var(--radius-sm);
   background: transparent; color: var(--on-ink); cursor: pointer; place-items: center;
