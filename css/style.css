@@ -1,5 +1,14 @@
 /* Sushi Grill — Marolles-en-Brie
    Design: encre (sumi), papier washi, vermillon (torii) et or. */
+/* Polices hébergées sur le site (Noto Sans JP et Noto Serif JP, licence SIL OFL 1.1),
+   réduites aux caractères utilisés : aucune requête vers Google. */
+@font-face { font-family: "Noto Sans JP"; font-style: normal; font-weight: 400; font-display: swap; src: url("../fonts/noto-sans-jp-400.woff2") format("woff2"); }
+@font-face { font-family: "Noto Sans JP"; font-style: normal; font-weight: 500; font-display: swap; src: url("../fonts/noto-sans-jp-500.woff2") format("woff2"); }
+@font-face { font-family: "Noto Sans JP"; font-style: normal; font-weight: 600; font-display: swap; src: url("../fonts/noto-sans-jp-600.woff2") format("woff2"); }
+@font-face { font-family: "Noto Serif JP"; font-style: normal; font-weight: 500; font-display: swap; src: url("../fonts/noto-serif-jp-500.woff2") format("woff2"); }
+@font-face { font-family: "Noto Serif JP"; font-style: normal; font-weight: 600; font-display: swap; src: url("../fonts/noto-serif-jp-600.woff2") format("woff2"); }
+@font-face { font-family: "Noto Serif JP"; font-style: normal; font-weight: 700; font-display: swap; src: url("../fonts/noto-serif-jp-700.woff2") format("woff2"); }
+
 :root {
   --ink: #15110e;
   --ink-2: #221c18;
