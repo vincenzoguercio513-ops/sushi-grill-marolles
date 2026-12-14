@@ -1,0 +1,18 @@
+# Sushi Grill, Marolles-en-Brie
+
+> Restaurant asiatique (japonais et chinois) à Marolles-en-Brie, dans le Val-de-Marne (94). Buffet à volonté servi à la carte : les clients commandent leurs plats, la cuisine les prépare à la commande, et ils recommandent autant qu'ils le souhaitent. Sushis, makis, california, sashimis, yakitori, wok, et un grill le soir. Vente à emporter en Click and Collect.
+
+## Informations pratiques
+
+- Adresse : 9 rue de la Tuilerie, 94440 Marolles-en-Brie, France
+- Ouvert 7 jours sur 7, sauf le samedi midi. Midi de 12h00 à 14h30, soir de 19h00 à 22h30.
+- Buffet le midi en semaine : 14,90 € par adulte, 8,90 € pour les moins de 10 ans.
+- Buffet le soir, le week-end et les jours fériés : 21,90 € par adulte, 12,80 € pour les moins de 10 ans, 5,00 € pour les moins de 5 ans.
+- Le grill (saumon, gambas, bœuf, agneau, poulet, thon) n'est servi que le soir.
+- Vente à emporter : une boisson offerte dès 30 € d'achat.
+- Réservation et commande à emporter en ligne : https://app.fidyo.fr/#/?b=d442ef04-2ee8-41d1-8a57-fa60f4ac3098
+
+## Pages
+
+- [Accueil](https://sushi-grill-marolles.onrender.com/) : formules du buffet, cuisine, horaires, accès et réservation
+- [La carte](https://sushi-grill-marolles.onrender.com/carte.html) : les 106 plats en 15 catégories, avec les prix de la vente à emporter

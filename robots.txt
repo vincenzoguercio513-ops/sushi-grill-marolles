@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://sushi-grill-marolles.onrender.com/sitemap.xml

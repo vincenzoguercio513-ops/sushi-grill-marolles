@@ -55,11 +55,13 @@
 
   // Carte rendering
   const carte = document.getElementById("carte");
-  if (carte && window.MENU) {
+  if (carte) {
     const fmt = (n) => n.toFixed(2).replace(".", ",") + " €";
     const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
     const moon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>';
 
+    // La carte est déjà écrite dans le HTML (tools/build_carte.py) ; ce rendu ne sert que de secours
+    if (window.MENU && !carte.querySelector(".cat")) {
     document.getElementById("cat-links").innerHTML = MENU.map(
       (c) => `<li><a href="#${c.id}" data-cat="${c.id}">${esc(c.title)}</a></li>`
     ).join("");
@@ -83,6 +85,7 @@
           </ul>
         </div>
       </section>`).join("");
+    }
 
     // Deep link (#california…) once the carte is rendered
     if (location.hash) {
