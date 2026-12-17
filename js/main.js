@@ -22,10 +22,28 @@
   };
   try { const m = sessionStorage.getItem("toast"); if (m) { sessionStorage.removeItem("toast"); showToast(m); } } catch { /* rien */ }
 
-  // Google Maps : rien n'est chargé depuis Google avant le consentement
+  // Google Maps : rien n'est chargé depuis Google avant le consentement.
+  // L'accord est daté et expire au bout de 6 mois (recommandation de la CNIL) ;
+  // l'ancien format sans date ("oui") n'est plus reconnu et doit être redonné.
   const CONSENT_KEY = "consent-google-maps";
+  const CONSENT_DAYS = 182;
   const map = document.getElementById("map");
-  const readConsent = () => { try { return localStorage.getItem(CONSENT_KEY) === "oui"; } catch { return false; } };
+  const placeholder = map ? map.innerHTML : "";
+  const readConsent = () => {
+    try {
+      const c = JSON.parse(localStorage.getItem(CONSENT_KEY));
+      if (c && c.v === 2 && Date.now() - c.date < CONSENT_DAYS * 864e5) return true;
+    } catch { /* valeur absente ou ancien format */ }
+    try { localStorage.removeItem(CONSENT_KEY); } catch { /* rien */ }
+    return false;
+  };
+  const saveConsent = () => { try { localStorage.setItem(CONSENT_KEY, JSON.stringify({ v: 2, date: Date.now() })); } catch { /* navigation privée */ } };
+  const withdraw = () => { try { localStorage.removeItem(CONSENT_KEY); } catch { /* rien */ } };
+  const showPlaceholder = () => {
+    if (!map) return;
+    map.innerHTML = placeholder;
+    map.querySelector("#map-accept")?.addEventListener("click", () => { saveConsent(); loadMap(); });
+  };
   const loadMap = () => {
     if (!map || map.querySelector("iframe")) return;
     const frame = document.createElement("iframe");
@@ -34,18 +52,20 @@
     frame.loading = "lazy";
     frame.referrerPolicy = "no-referrer-when-downgrade";
     frame.src = map.dataset.src;
-    map.replaceChildren(frame);
-  };
-  if (map) {
-    if (readConsent()) loadMap();
-    document.getElementById("map-accept")?.addEventListener("click", () => {
-      try { localStorage.setItem(CONSENT_KEY, "oui"); } catch { /* navigation privée */ }
-      loadMap();
+    const bar = document.createElement("p");
+    bar.className = "map-consent-bar";
+    bar.innerHTML = 'Carte Google Maps affichée avec votre accord. <button type="button" class="link-button">Retirer mon accord</button>';
+    bar.querySelector("button").addEventListener("click", () => {
+      withdraw();
+      showPlaceholder();
+      showToast("Votre accord est retiré : la carte Google Maps n'est plus chargée.");
     });
-  }
+    map.replaceChildren(frame, bar);
+  };
+  if (map) { if (readConsent()) loadMap(); else showPlaceholder(); }
   document.querySelectorAll("[data-cookie-reset]").forEach((b) => b.addEventListener("click", () => {
     const had = readConsent();
-    try { localStorage.removeItem(CONSENT_KEY); } catch { /* rien à retirer */ }
+    withdraw();
     if (had) { sessionStorage.setItem("toast", "Votre accord pour Google Maps est retiré. La carte ne s'affichera plus sans votre accord."); location.reload(); }
     else showToast("Aucun cookie tiers n'est actif. Google Maps ne s'affiche que si vous l'acceptez dans la rubrique Adresse.");
   }));

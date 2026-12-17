@@ -425,3 +425,7 @@ section { padding-block: clamp(4rem, 9vw, 7rem); }
 .faq-list details p { padding: 0 0 1.3rem; max-width: 62ch; color: var(--text-muted); }
 .faq-list details a { color: var(--vermilion-dark); text-underline-offset: 3px; }
 @media (max-width: 860px) { .faq-grid { grid-template-columns: 1fr; } }
+
+/* Bandeau sous la carte Google, pour retirer son accord */
+.map-consent-bar { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .75rem; margin-top: .6rem; font-size: 1rem; color: var(--text-muted); }
+.map-consent-bar .link-button { color: var(--vermilion-dark); min-height: 44px; }
