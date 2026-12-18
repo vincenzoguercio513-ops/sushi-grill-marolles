@@ -14,12 +14,13 @@
   <meta property="og:description" content="Makis, california, sushis, sashimis, yakitori, wok, grill du soir et desserts : toute la carte avec les prix.">
   <meta property="og:image" content="https://images.unsplash.com/photo-1553621042-f6e147245754?auto=format&fit=crop&w=1200&h=630&q=70">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="theme-color" content="#15110e">
+  <meta name="theme-color" content="#f7efe2">
   <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://images.unsplash.com">
-  <link rel="preload" href="fonts/noto-sans-jp-400.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="fonts/noto-serif-jp-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/style.css?v=20261217">
+  <link rel="preload" href="fonts/fredoka-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <script>document.documentElement.classList.add("js")</script>
+  <link rel="stylesheet" href="css/style.css?v=20261218">
   <!-- schema:debut -->
   <script type="application/ld+json">
 {
@@ -1103,14 +1104,15 @@
       <nav class="nav" id="nav" aria-label="Navigation principale">
         <a href="index.html#buffet">Le buffet</a>
         <a href="index.html#cuisine">Notre cuisine</a>
+        <a href="index.html#emporter">À emporter</a>
         <a href="index.html#infos">Horaires et accès</a>
-        <a class="btn btn-primary" href="https://app.fidyo.fr/#/?b=d442ef04-2ee8-41d1-8a57-fa60f4ac3098" target="_blank" rel="noopener">Réserver</a>
+        <a class="btn btn-dark" href="https://app.fidyo.fr/#/?b=d442ef04-2ee8-41d1-8a57-fa60f4ac3098" target="_blank" rel="noopener">Réserver<span class="visually-hidden"> (nouvel onglet)</span></a>
       </nav>
     </div>
   </header>
 
   <main id="contenu">
-    <div class="carte-hero">
+    <div class="carte-hero waves">
       <div class="container">
         <h1>La carte du Sushi Grill</h1>
         <p>Avec la formule buffet, tous ces plats sont servis à volonté : 14,90 € le midi en semaine, 21,90 € le soir, le week-end et les jours fériés. Les prix indiqués sont ceux de la vente à emporter.</p>
@@ -1120,7 +1122,7 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
             <input id="search" type="search" placeholder="Saumon, crevette, wok" autocomplete="off">
           </label>
-          <a class="btn btn-ghost" href="index.html">Retour à l'accueil</a>
+          <a class="btn btn-outline" href="index.html">Retour à l'accueil</a>
         </div>
       </div>
     </div>
@@ -1425,15 +1427,22 @@
 
   <footer class="site-footer">
     <div class="container">
-      <p>© 2026 Sushi Grill<br>9 rue de la Tuilerie, 94440 Marolles-en-Brie</p>
+      <div>
+        <a class="brand" href="index.html" aria-label="Sushi Grill, accueil">
+          <span class="brand-mark" aria-hidden="true">寿</span>
+          <span><span class="brand-name">SUSHI GRILL</span><span class="brand-sub">Marolles-en-Brie</span></span>
+        </a>
+        <p class="footer-address">9 rue de la Tuilerie, 94440 Marolles-en-Brie<br>© <span id="year">2026</span> Sushi Grill. Photos d'illustration.</p>
+      </div>
       <ul class="footer-links">
         <li><a href="index.html">Accueil</a></li>
-        <li><a href="index.html#infos">Horaires</a></li>
+        <li><a href="index.html#infos">Horaires et accès</a></li>
+        <li><a href="index.html#questions">Questions</a></li>
         <li><button type="button" class="link-button" data-cookie-reset>Gérer les cookies</button></li>
       </ul>
     </div>
   </footer>
 
-  <script src="js/main.js?v=20261217" defer></script>
+  <script src="js/main.js?v=20261218" defer></script>
 </body>
 </html>

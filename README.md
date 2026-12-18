@@ -11,4 +11,4 @@ Site vitrine statique (HTML, CSS, JS sans dépendance) du restaurant Sushi Grill
 
 Hébergement : Render, *Static Site* (plan gratuit), publication du dossier racine, sans commande de build.
 
-Polices : Noto Sans JP et Noto Serif JP (licence SIL Open Font License 1.1), hébergées dans `fonts/` et réduites aux caractères du site. Si vous ajoutez des caractères inhabituels, régénérez les fichiers.
+Polices : Fredoka (titres) et DM Sans (texte), sous-ensemble latin, plus Noto Serif JP réduite au caractère 寿 du logo (licence SIL Open Font License 1.1). Elles sont hébergées dans `fonts/` : aucune requête vers Google.

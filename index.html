@@ -14,13 +14,14 @@
   <meta property="og:description" content="Buffet asiatique à volonté servi à la carte : sushis, makis, wok et grill le soir.">
   <meta property="og:image" content="https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=1200&h=630&q=70">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="theme-color" content="#15110e">
+  <meta name="theme-color" content="#f7efe2">
   <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://images.unsplash.com">
-  <link rel="preload" as="image" href="https://images.unsplash.com/photo-1579305626036-d173361705f6?auto=format&fit=crop&crop=focalpoint&fp-x=.46&fp-y=.5&q=72&w=1400&h=1500" media="(min-width: 861px)">
-  <link rel="preload" href="fonts/noto-sans-jp-400.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="fonts/noto-serif-jp-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/style.css?v=20261217">
+  <link rel="preload" as="image" href="https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=1200&h=1100&q=72" media="(min-width: 861px)">
+  <link rel="preload" href="fonts/fredoka-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <script>document.documentElement.classList.add("js")</script>
+  <link rel="stylesheet" href="css/style.css?v=20261218">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -49,7 +50,7 @@
 <body>
   <a class="skip-link" href="#contenu">Aller au contenu</a>
 
-  <header class="site-header site-header--overlay">
+  <header class="site-header">
     <div class="container">
       <a class="brand" href="index.html" aria-label="Sushi Grill, accueil">
         <span class="brand-mark" aria-hidden="true">寿</span>
@@ -61,41 +62,65 @@
       <nav class="nav" id="nav" aria-label="Navigation principale">
         <a href="#buffet">Le buffet</a>
         <a href="#cuisine">Notre cuisine</a>
+        <a href="#emporter">À emporter</a>
         <a href="#infos">Horaires et accès</a>
-        <a class="btn btn-primary nav-carte" href="carte.html">Voir la carte</a>
+        <a class="btn btn-dark nav-carte" href="carte.html">Voir la carte</a>
       </nav>
     </div>
   </header>
 
   <main id="contenu">
-    <section class="hero" aria-labelledby="hero-title">
-      <picture class="hero-bg" aria-hidden="true">
-        <source media="(max-width: 860px)" srcset="https://images.unsplash.com/photo-1579305626036-d173361705f6?auto=format&fit=crop&crop=focalpoint&fp-x=.46&fp-y=.5&q=72&w=700&h=1000 700w, https://images.unsplash.com/photo-1579305626036-d173361705f6?auto=format&fit=crop&crop=focalpoint&fp-x=.46&fp-y=.5&q=72&w=1000&h=1430 1000w" sizes="100vw">
-        <img src="https://images.unsplash.com/photo-1579305626036-d173361705f6?auto=format&fit=crop&crop=focalpoint&fp-x=.46&fp-y=.5&q=72&w=1400&h=1500" srcset="https://images.unsplash.com/photo-1579305626036-d173361705f6?auto=format&fit=crop&crop=focalpoint&fp-x=.46&fp-y=.5&q=72&w=1000&h=1070 1000w, https://images.unsplash.com/photo-1579305626036-d173361705f6?auto=format&fit=crop&crop=focalpoint&fp-x=.46&fp-y=.5&q=72&w=1400&h=1500 1400w, https://images.unsplash.com/photo-1579305626036-d173361705f6?auto=format&fit=crop&crop=focalpoint&fp-x=.46&fp-y=.5&q=72&w=1900&h=2000 1900w" sizes="62vw" width="1400" height="1500" alt="" fetchpriority="high">
-      </picture>
+    <section class="hero waves" aria-labelledby="hero-title">
+      <div class="hero-photo">
+        <img src="https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=1200&h=1100&q=72" srcset="https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=700&h=640&q=72 700w, https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=1200&h=1100&q=72 1200w, https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=1700&h=1500&q=72 1700w" sizes="(max-width: 860px) 100vw, 54vw" width="1200" height="1100" alt="Assortiment de california makis au saumon et à l'avocat" fetchpriority="high">
+        <p class="sticker"><strong>À volonté</strong><span>préparé à la commande</span></p>
+      </div>
       <div class="container hero-inner">
         <div class="hero-copy">
-          <h1 id="hero-title">Buffet asiatique à volonté <span class="hero-place">à Marolles-en-Brie</span></h1>
+          <p class="hero-stamp">
+            <span class="brand-mark" aria-hidden="true">寿</span>
+            <span><span class="hero-stamp-name">SUSHI GRILL</span><span class="hero-stamp-sub">Marolles-en-Brie</span></span>
+          </p>
+          <h1 id="hero-title">Buffet asiatique à volonté à <span class="nowrap">Marolles-en-Brie</span></h1>
           <p class="hero-lead">Vous choisissez vos plats sur la carte, la cuisine les prépare à la commande, et vous recommandez autant que vous voulez. Sushis, wok, yakitori, et le grill le soir.</p>
           <div class="hero-actions">
-            <a class="btn btn-primary" href="https://app.fidyo.fr/#/?b=d442ef04-2ee8-41d1-8a57-fa60f4ac3098" target="_blank" rel="noopener">Réserver une table<span class="visually-hidden"> (nouvel onglet)</span></a>
-            <a class="btn btn-ghost" href="https://app.fidyo.fr/#/?b=d442ef04-2ee8-41d1-8a57-fa60f4ac3098" target="_blank" rel="noopener">Commander à emporter<span class="visually-hidden"> (nouvel onglet)</span></a>
+            <a class="btn btn-dark" href="carte.html">Voir la carte <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            <a class="btn btn-outline" href="https://app.fidyo.fr/#/?b=d442ef04-2ee8-41d1-8a57-fa60f4ac3098" target="_blank" rel="noopener">Réserver une table<span class="visually-hidden"> (nouvel onglet)</span></a>
           </div>
+          <p class="status" id="status" hidden></p>
         </div>
-        <dl class="hero-facts">
-          <div><dt>Le midi en semaine</dt><dd>14,90&nbsp;€</dd></div>
-          <div><dt>Le soir et le week-end</dt><dd>21,90&nbsp;€</dd></div>
-          <div><dt>Enfants</dt><dd><small>dès</small> 5,00&nbsp;€</dd></div>
-          <div><dt>Ouvert 7 jours sur 7</dt><dd class="dd-text">sauf le samedi midi</dd></div>
-        </dl>
       </div>
     </section>
 
-    <section id="buffet" aria-labelledby="buffet-title">
+    <section aria-labelledby="welcome-title">
+      <div class="container welcome">
+        <div class="welcome-text reveal">
+          <div class="section-head">
+            <h2 id="welcome-title">Un buffet servi à table, préparé à la commande</h2>
+          </div>
+          <p>Au Sushi Grill, pas de plats qui attendent sur un comptoir. Vous commandez à la carte, le bar à sushis et la cuisine préparent chaque assiette, et vous recommandez tant que vous avez faim.</p>
+          <p>Le midi en semaine pour une pause rapide, le soir et le week-end avec le grill : saumon, gambas, bœuf ou travers d'agneau, en famille ou entre amis.</p>
+          <p class="welcome-sign">À bientôt au 9 rue de la Tuilerie !</p>
+          <dl class="stats">
+            <div><dt>14,90&nbsp;€</dt><dd>le midi en semaine</dd></div>
+            <div><dt>21,90&nbsp;€</dt><dd>le soir et le week-end</dd></div>
+            <div><dt>106</dt><dd>plats à la carte</dd></div>
+            <div><dt>7&nbsp;j/7</dt><dd>sauf le samedi midi</dd></div>
+          </dl>
+        </div>
+        <div class="mosaic reveal">
+          <img src="https://images.unsplash.com/photo-1540648639573-8c848de23f0a?auto=format&fit=crop&w=800&h=1000&q=72" width="800" height="1000" alt="Plateau de sushis et makis assortis" loading="lazy">
+          <img src="https://images.unsplash.com/photo-1611143669185-af224c5e3252?auto=format&fit=crop&w=600&h=500&q=72" width="600" height="500" alt="Sushis au saumon" loading="lazy">
+          <img src="https://images.unsplash.com/photo-1563612116625-3012372fccce?auto=format&fit=crop&w=600&h=500&q=72" width="600" height="500" alt="Rouleaux de printemps" loading="lazy">
+        </div>
+      </div>
+    </section>
+
+    <section id="buffet" class="band band-waves waves" aria-labelledby="buffet-title">
       <div class="container">
-        <div class="section-head reveal">
-          <h2 id="buffet-title">Les formules du buffet</h2>
-          <p>Chaque assiette est préparée à la commande, en cuisine et au bar à sushis.</p>
+        <div class="section-head split reveal">
+          <h2 id="buffet-title">Deux formules, une seule règle&nbsp;: à volonté</h2>
+          <p>Chaque assiette est préparée à la commande, en cuisine et au bar à sushis. Les boissons ne sont pas incluses.</p>
         </div>
         <div class="pricing">
           <article class="price-card reveal">
@@ -115,7 +140,7 @@
           <article class="price-card featured reveal">
             <header>
               <div>
-                <h3>Formule soir, week-end et jours fériés</h3>
+                <h3>Formule soir et week-end</h3>
                 <p class="when">Tous les soirs de 19h00 à 22h30 avec le grill, le dimanche midi et les jours fériés</p>
               </div>
               <span class="price-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></span>
@@ -128,68 +153,70 @@
             </ul>
           </article>
         </div>
-        <p class="pricing-note reveal">Vente à emporter : une boisson offerte dès 30 € d'achat.</p>
       </div>
     </section>
 
-    <section id="cuisine" class="on-ink" aria-labelledby="cuisine-title">
+    <section id="cuisine" aria-labelledby="cuisine-title">
       <div class="container">
-        <div class="section-head reveal">
-          <h2 id="cuisine-title">Notre cuisine</h2>
-          <p>Le bar à sushis, le wok et la plancha fonctionnent en même temps. Vous pouvez commander dans les trois.</p>
+        <div class="section-head split reveal">
+          <h2 id="cuisine-title">Trois cuisines, une seule carte</h2>
+          <p>Le bar à sushis, le wok et le grill fonctionnent en même temps : vous commandez dans les trois, sans vous lever.</p>
         </div>
-        <div class="bento">
-          <a class="tile t-a reveal" href="carte.html#california">
-            <img src="https://images.unsplash.com/photo-1553621042-f6e147245754?auto=format&fit=crop&w=1100&h=825&q=70" width="1100" height="825" alt="Bateau de sushis et makis variés" loading="lazy">
-            <div class="tile-body">
-              <h3>Le bar à sushis</h3>
-              <p>Makis, california, printemps, sushis, sashimis et chirashi, roulés à la commande.</p>
-            </div>
+        <div class="dishes-grid">
+          <a class="dish-card big reveal" href="carte.html#california">
+            <div class="pic"><img src="https://images.unsplash.com/photo-1553621042-f6e147245754?auto=format&fit=crop&w=1100&h=1100&q=72" width="1100" height="1100" alt="Bateau de sushis et makis variés" loading="lazy"></div>
+            <div class="body"><h3>Le bar à sushis</h3><p>Makis, california, printemps, sushis, sashimis et chirashi, roulés à la commande.</p></div>
           </a>
-          <a class="tile t-b reveal" href="carte.html#soir">
-            <span class="tag">Le soir</span>
-            <img src="https://images.unsplash.com/photo-1574484284002-952d92456975?auto=format&fit=crop&w=700&h=525&q=70" width="700" height="525" alt="Pavé de saumon grillé" loading="lazy">
-            <div class="tile-body"><h3>Le grill</h3><p>Saumon, gambas, bœuf et agneau.</p></div>
+          <a class="dish-card reveal" href="carte.html#soir">
+            <div class="pic"><span class="tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>Le soir</span><img src="https://images.unsplash.com/photo-1574484284002-952d92456975?auto=format&fit=crop&w=700&h=525&q=72" width="700" height="525" alt="Pavé de saumon grillé" loading="lazy"></div>
+            <div class="body"><h3>Le grill</h3><p>Saumon, gambas, bœuf et agneau.</p></div>
           </a>
-          <a class="tile t-c reveal" href="carte.html#yakitori">
-            <img src="https://images.unsplash.com/photo-1598514983318-2f64f8f4796c?auto=format&fit=crop&w=700&h=525&q=70" width="700" height="525" alt="Brochettes yakitori" loading="lazy">
-            <div class="tile-body"><h3>Les yakitori</h3><p>Huit brochettes au choix.</p></div>
+          <a class="dish-card reveal" href="carte.html#yakitori">
+            <div class="pic"><img src="https://images.unsplash.com/photo-1598514983318-2f64f8f4796c?auto=format&fit=crop&w=700&h=525&q=72" width="700" height="525" alt="Brochettes yakitori" loading="lazy"></div>
+            <div class="body"><h3>Les yakitori</h3><p>Huit brochettes au choix.</p></div>
           </a>
-          <a class="tile t-d reveal" href="carte.html#wok">
-            <img src="https://images.unsplash.com/photo-1626804475297-41608ea09aeb?auto=format&fit=crop&w=900&h=675&q=70" width="900" height="675" alt="Nouilles sautées au wok" loading="lazy">
-            <div class="tile-body"><h3>Le wok</h3><p>Bœuf, poulet, crevettes ou fruits de mer, au basilic thaï ou à la sauce d'huître.</p></div>
+          <a class="dish-card reveal" href="carte.html#wok">
+            <div class="pic"><img src="https://images.unsplash.com/photo-1626804475297-41608ea09aeb?auto=format&fit=crop&w=700&h=525&q=72" width="700" height="525" alt="Nouilles sautées au wok" loading="lazy"></div>
+            <div class="body"><h3>Le wok</h3><p>Bœuf, poulet, crevettes ou fruits de mer.</p></div>
           </a>
-          <a class="tile t-e reveal" href="carte.html#entrees">
-            <img src="https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?auto=format&fit=crop&w=900&h=675&q=70" width="900" height="675" alt="Raviolis et bouchées vapeur" loading="lazy">
-            <div class="tile-body"><h3>Les entrées</h3><p>Raviolis vapeur, nems, samoussas, tempura et soupe miso.</p></div>
+          <a class="dish-card reveal" href="carte.html#entrees">
+            <div class="pic"><img src="https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?auto=format&fit=crop&w=700&h=525&q=72" width="700" height="525" alt="Raviolis et bouchées vapeur" loading="lazy"></div>
+            <div class="body"><h3>Les entrées</h3><p>Raviolis vapeur, nems, samoussas et tempura.</p></div>
           </a>
         </div>
       </div>
     </section>
 
-    <section aria-labelledby="teaser-title" class="on-ink teaser-section">
-      <div class="container teaser">
+    <section id="emporter" class="band" aria-labelledby="emporter-title">
+      <div class="container takeaway">
         <div class="reveal">
-          <h2 id="teaser-title">Vente à emporter</h2>
-          <p class="teaser-lead">Toute la carte est disponible à la pièce. Quelques exemples :</p>
-          <ul class="teaser-list">
-            <li><span>California saumon avocat</span><span class="dots"></span><span class="p">1,80 €</span></li>
-            <li><span>Sushi saumon</span><span class="dots"></span><span class="p">3,00 €</span></li>
-            <li><span>Chirashi saumon avocat</span><span class="dots"></span><span class="p">9,50 €</span></li>
-            <li><span>Bo bun</span><span class="dots"></span><span class="p">10,90 €</span></li>
-            <li><span>Bœuf au basilic thaïlandais</span><span class="dots"></span><span class="p">8,00 €</span></li>
+          <div class="section-head">
+            <h2 id="emporter-title">Toute la carte à emporter</h2>
+            <p>Commandez en ligne et passez récupérer. Une boisson est offerte dès 30 € d'achat.</p>
+          </div>
+          <p class="price-list-head" aria-hidden="true"><span>Quelques exemples</span><span>Prix</span></p>
+          <ul class="price-list">
+            <li><span>California saumon avocat (la pièce)</span><span class="p">1,80 €</span></li>
+            <li><span>Sushi saumon (la pièce)</span><span class="p">3,00 €</span></li>
+            <li><span>Chirashi saumon avocat</span><span class="p">9,50 €</span></li>
+            <li><span>Bo bun</span><span class="p">10,90 €</span></li>
+            <li><span>Bœuf au basilic thaïlandais</span><span class="p">8,00 €</span></li>
           </ul>
+          <div class="takeaway-actions">
+            <a class="btn btn-primary" href="https://app.fidyo.fr/#/?b=d442ef04-2ee8-41d1-8a57-fa60f4ac3098" target="_blank" rel="noopener">Commander à emporter<span class="visually-hidden"> (nouvel onglet)</span></a>
+            <a class="btn btn-outline" href="carte.html">Toute la carte</a>
+          </div>
         </div>
-        <div class="teaser-photos reveal">
-          <img src="https://images.unsplash.com/photo-1562802378-063ec186a863?auto=format&fit=crop&w=600&h=800&q=70" width="600" height="800" alt="Plateau de sashimis de saumon et makis" loading="lazy">
-          <img src="https://images.unsplash.com/photo-1631709497146-a239ef373cf1?auto=format&fit=crop&w=600&h=800&q=70" width="600" height="800" alt="Bol de nouilles de riz garni, façon bo bun" loading="lazy">
+        <div class="takeaway-photos reveal">
+          <img src="https://images.unsplash.com/photo-1562802378-063ec186a863?auto=format&fit=crop&w=600&h=800&q=72" width="600" height="800" alt="Plateau de sashimis de saumon et makis" loading="lazy">
+          <img src="https://images.unsplash.com/photo-1631709497146-a239ef373cf1?auto=format&fit=crop&w=600&h=800&q=72" width="600" height="800" alt="Bol de nouilles de riz garni, façon bo bun" loading="lazy">
         </div>
       </div>
     </section>
 
     <section id="infos" aria-labelledby="infos-title">
       <div class="container">
-        <div class="section-head reveal">
+        <div class="section-head split reveal">
           <h2 id="infos-title">Horaires et accès</h2>
           <p>Ouvert tous les jours, le midi et le soir, sauf le samedi midi.</p>
         </div>
@@ -213,18 +240,18 @@
               <div class="map-placeholder">
                 <p class="map-title">Carte Google Maps</p>
                 <p>Pour afficher la carte, vous devez accepter les cookies de Google Maps. Google pourra alors déposer des cookies sur votre appareil et recevoir votre adresse IP.</p>
-                <button type="button" class="btn btn-primary" id="map-accept">Accepter et afficher la carte</button>
+                <button type="button" class="btn btn-dark" id="map-accept">Accepter et afficher la carte</button>
               </div>
             </div>
             <div class="info-actions">
-              <a class="btn btn-ghost dark" href="https://www.google.com/maps/dir/?api=1&destination=9+rue+de+la+Tuilerie+94440+Marolles-en-Brie" target="_blank" rel="noopener">Itinéraire dans Google Maps</a>
+              <a class="btn btn-outline" href="https://www.google.com/maps/dir/?api=1&destination=9+rue+de+la+Tuilerie+94440+Marolles-en-Brie" target="_blank" rel="noopener">Itinéraire dans Google Maps<span class="visually-hidden"> (nouvel onglet)</span></a>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <section id="questions" class="faq-section" aria-labelledby="faq-title">
+    <section id="questions" class="band waves band-waves" aria-labelledby="faq-title">
       <div class="container faq-grid">
         <div class="section-head reveal">
           <h2 id="faq-title">Vos questions</h2>
@@ -259,23 +286,33 @@
       </div>
     </section>
 
-    <div class="cta-band">
+    <section class="cta-band" aria-labelledby="cta-title">
       <div class="container">
-        <h2>Réservation et vente à emporter</h2>
+        <div>
+          <h2 id="cta-title">On vous garde une table ?</h2>
+          <p>Réservation et commande à emporter en ligne, en quelques clics.</p>
+        </div>
         <div class="actions">
-          <a class="btn btn-light" href="https://app.fidyo.fr/#/?b=d442ef04-2ee8-41d1-8a57-fa60f4ac3098" target="_blank" rel="noopener">Réserver une table</a>
-          <a class="btn btn-ghost" href="https://app.fidyo.fr/#/?b=d442ef04-2ee8-41d1-8a57-fa60f4ac3098" target="_blank" rel="noopener">Commander en Click and Collect</a>
+          <a class="btn btn-light" href="https://app.fidyo.fr/#/?b=d442ef04-2ee8-41d1-8a57-fa60f4ac3098" target="_blank" rel="noopener">Réserver une table<span class="visually-hidden"> (nouvel onglet)</span></a>
+          <a class="btn btn-outline-light" href="https://app.fidyo.fr/#/?b=d442ef04-2ee8-41d1-8a57-fa60f4ac3098" target="_blank" rel="noopener">Commander à emporter<span class="visually-hidden"> (nouvel onglet)</span></a>
         </div>
       </div>
-    </div>
+    </section>
   </main>
 
   <footer class="site-footer">
     <div class="container">
-      <p>© <span id="year">2026</span> Sushi Grill<br>9 rue de la Tuilerie, 94440 Marolles-en-Brie</p>
+      <div>
+        <a class="brand" href="index.html" aria-label="Sushi Grill, accueil">
+          <span class="brand-mark" aria-hidden="true">寿</span>
+          <span><span class="brand-name">SUSHI GRILL</span><span class="brand-sub">Marolles-en-Brie</span></span>
+        </a>
+        <p class="footer-address">9 rue de la Tuilerie, 94440 Marolles-en-Brie<br>© <span id="year">2026</span> Sushi Grill. Photos d'illustration.</p>
+      </div>
       <ul class="footer-links">
         <li><a href="carte.html">La carte</a></li>
-        <li><a href="#infos">Horaires</a></li>
+        <li><a href="#infos">Horaires et accès</a></li>
+        <li><a href="#questions">Questions</a></li>
         <li><button type="button" class="link-button" data-cookie-reset>Gérer les cookies</button></li>
       </ul>
     </div>
@@ -283,6 +320,6 @@
 
   <a class="btn btn-primary fab-menu" href="carte.html">Voir la carte</a>
 
-  <script src="js/main.js?v=20261217" defer></script>
+  <script src="js/main.js?v=20261218" defer></script>
 </body>
 </html>

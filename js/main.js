@@ -22,27 +22,28 @@
   };
   try { const m = sessionStorage.getItem("toast"); if (m) { sessionStorage.removeItem("toast"); showToast(m); } } catch { /* rien */ }
 
-  // Google Maps : rien n'est chargé depuis Google avant le consentement.
-  // L'accord est daté et expire au bout de 6 mois (recommandation de la CNIL) ;
-  // l'ancien format sans date ("oui") n'est plus reconnu et doit être redonné.
+  // ---------- Cookies ----------
+  // Seul Google Maps dépose des cookies, et rien n'est chargé depuis Google avant l'accord.
+  // Le choix (accepté ou refusé) est daté et redemandé au bout de 6 mois (recommandation de la CNIL).
   const CONSENT_KEY = "consent-google-maps";
   const CONSENT_DAYS = 182;
   const map = document.getElementById("map");
   const placeholder = map ? map.innerHTML : "";
-  const readConsent = () => {
+  const readChoice = () => {
     try {
       const c = JSON.parse(localStorage.getItem(CONSENT_KEY));
-      if (c && c.v === 2 && Date.now() - c.date < CONSENT_DAYS * 864e5) return true;
+      if (c && c.v >= 2 && Date.now() - c.date < CONSENT_DAYS * 864e5) return { maps: c.maps !== false };
     } catch { /* valeur absente ou ancien format */ }
     try { localStorage.removeItem(CONSENT_KEY); } catch { /* rien */ }
-    return false;
+    return null;
   };
-  const saveConsent = () => { try { localStorage.setItem(CONSENT_KEY, JSON.stringify({ v: 2, date: Date.now() })); } catch { /* navigation privée */ } };
-  const withdraw = () => { try { localStorage.removeItem(CONSENT_KEY); } catch { /* rien */ } };
+  const mapsAllowed = () => readChoice()?.maps === true;
+  const saveChoice = (maps) => { try { localStorage.setItem(CONSENT_KEY, JSON.stringify({ v: 3, date: Date.now(), maps })); } catch { /* navigation privée */ } };
+
   const showPlaceholder = () => {
     if (!map) return;
     map.innerHTML = placeholder;
-    map.querySelector("#map-accept")?.addEventListener("click", () => { saveConsent(); loadMap(); });
+    map.querySelector("#map-accept")?.addEventListener("click", () => { saveChoice(true); closePanel(); loadMap(); });
   };
   const loadMap = () => {
     if (!map || map.querySelector("iframe")) return;
@@ -56,19 +57,79 @@
     bar.className = "map-consent-bar";
     bar.innerHTML = 'Carte Google Maps affichée avec votre accord. <button type="button" class="link-button">Retirer mon accord</button>';
     bar.querySelector("button").addEventListener("click", () => {
-      withdraw();
+      saveChoice(false);
       showPlaceholder();
       showToast("Votre accord est retiré : la carte Google Maps n'est plus chargée.");
     });
     map.replaceChildren(frame, bar);
   };
-  if (map) { if (readConsent()) loadMap(); else showPlaceholder(); }
-  document.querySelectorAll("[data-cookie-reset]").forEach((b) => b.addEventListener("click", () => {
-    const had = readConsent();
-    withdraw();
-    if (had) { sessionStorage.setItem("toast", "Votre accord pour Google Maps est retiré. La carte ne s'affichera plus sans votre accord."); location.reload(); }
-    else showToast("Aucun cookie tiers n'est actif. Google Maps ne s'affiche que si vous l'acceptez dans la rubrique Adresse.");
-  }));
+  const applyChoice = () => { if (mapsAllowed()) loadMap(); else if (map && map.querySelector("iframe")) showPlaceholder(); };
+
+  let panel = null;
+  const closePanel = () => { panel?.remove(); panel = null; document.body.classList.remove("has-cookie-panel"); };
+  const openPanel = (focus) => {
+    closePanel();
+    panel = document.createElement("section");
+    panel.className = "cookie-panel";
+    panel.setAttribute("role", "dialog");
+    panel.setAttribute("aria-modal", "false");
+    panel.setAttribute("aria-labelledby", "cookie-title");
+    panel.innerHTML = `
+      <h2 id="cookie-title">Cookies</h2>
+      <p>Ce site n'utilise ni mesure d'audience ni publicité. Seul le plan Google Maps dépose des cookies, et seulement si vous l'acceptez.</p>
+      <label class="cookie-option">
+        <span><strong>Google Maps</strong><small>Plan interactif pour venir au restaurant</small></span>
+        <span class="switch"><input type="checkbox" id="cookie-maps"${mapsAllowed() ? " checked" : ""}><span></span></span>
+      </label>
+      <div class="cookie-actions">
+        <button type="button" class="btn btn-outline" data-choice="none">Tout refuser</button>
+        <button type="button" class="btn btn-outline" data-choice="save">Enregistrer</button>
+        <button type="button" class="btn btn-dark" data-choice="all">Tout accepter</button>
+      </div>`;
+    panel.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-choice]");
+      if (!btn) return;
+      const c = btn.dataset.choice;
+      saveChoice(c === "all" || (c === "save" && panel.querySelector("#cookie-maps").checked));
+      closePanel();
+      applyChoice();
+    });
+    document.body.append(panel);
+    document.body.classList.add("has-cookie-panel");
+    if (focus) panel.querySelector("button").focus();
+  };
+
+  if (map) { if (mapsAllowed()) loadMap(); else showPlaceholder(); }
+  if (!readChoice()) openPanel(false);
+  document.querySelectorAll("[data-cookie-reset]").forEach((b) => b.addEventListener("click", () => openPanel(true)));
+
+  // ---------- Ouvert ou fermé, à l'heure de Paris ----------
+  const status = document.getElementById("status");
+  if (status) {
+    // 0 = dimanche … 6 = samedi ; créneaux en minutes depuis minuit
+    const LUNCH = [720, 870], DINNER = [1140, 1350];
+    const slots = (d) => (d === 6 ? [DINNER] : [LUNCH, DINNER]);
+    const hhmm = (m) => `${Math.floor(m / 60)}h${m % 60 ? String(m % 60).padStart(2, "0") : ""}`;
+    const update = () => {
+      const parts = Object.fromEntries(new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Paris", weekday: "short", hour: "2-digit", minute: "2-digit", hourCycle: "h23" })
+        .formatToParts(new Date()).map((p) => [p.type, p.value]));
+      const day = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(parts.weekday);
+      const now = Number(parts.hour) * 60 + Number(parts.minute);
+      const open = slots(day).find(([o, c]) => now >= o && now < c);
+      let text;
+      if (open) text = `Ouvert, jusqu'à ${hhmm(open[1])}`;
+      else {
+        const next = slots(day).find(([o]) => now < o);
+        if (next) text = `Fermé pour l'instant, on rouvre à ${hhmm(next[0])}`;
+        else text = `Fermé pour aujourd'hui, on rouvre demain à ${hhmm(slots((day + 1) % 7)[0][0])}`;
+      }
+      status.textContent = text;
+      status.classList.toggle("is-open", Boolean(open));
+      status.hidden = false;
+    };
+    update();
+    setInterval(update, 60000);
+  }
 
   const year = document.getElementById("year");
   if (year) year.textContent = new Date().getFullYear();
