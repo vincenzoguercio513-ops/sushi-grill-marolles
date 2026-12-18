@@ -116,14 +116,19 @@
       const day = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(parts.weekday);
       const now = Number(parts.hour) * 60 + Number(parts.minute);
       const open = slots(day).find(([o, c]) => now >= o && now < c);
-      let text;
-      if (open) text = `Ouvert, jusqu'à ${hhmm(open[1])}`;
+      let label, text;
+      if (open) { label = "Ouvert"; text = ` jusqu'à ${hhmm(open[1])}`; }
       else {
+        label = "Fermé";
         const next = slots(day).find(([o]) => now < o);
-        if (next) text = `Fermé pour l'instant, on rouvre à ${hhmm(next[0])}`;
-        else text = `Fermé pour aujourd'hui, on rouvre demain à ${hhmm(slots((day + 1) % 7)[0][0])}`;
+        if (next) text = ` pour l'instant, on rouvre à ${hhmm(next[0])}`;
+        else text = ` pour aujourd'hui, on rouvre demain à ${hhmm(slots((day + 1) % 7)[0][0])}`;
       }
-      status.textContent = text;
+      const strong = document.createElement("strong");
+      strong.textContent = label;
+      const line = document.createElement("span");
+      line.append(strong, text);
+      status.replaceChildren(line);
       status.classList.toggle("is-open", Boolean(open));
       status.hidden = false;
     };
