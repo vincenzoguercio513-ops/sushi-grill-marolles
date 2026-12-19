@@ -108,10 +108,7 @@ p { margin: 0; text-wrap: pretty; }
   background: transparent; color: var(--ink); cursor: pointer; place-items: center;
 }
 .menu-toggle svg { width: 26px; height: 26px; }
-@media (min-width: 861px) {
-  .nav-carte { transition: opacity .25s var(--ease), transform .25s var(--ease), visibility .25s, background-color .2s var(--ease); }
-  .is-scrolled .nav-carte { opacity: 0; visibility: hidden; transform: translateY(-6px); pointer-events: none; }
-}
+.nav-tel { gap: .6rem; white-space: nowrap; font-variant-numeric: tabular-nums; letter-spacing: .02em; }
 @media (max-width: 860px) {
   .menu-toggle { display: grid; }
   .nav {
